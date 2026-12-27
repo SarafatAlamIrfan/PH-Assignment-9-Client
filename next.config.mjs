@@ -10,6 +10,16 @@ const nextConfig = {
     },
   },
 
+  // send /server/... requests to our Express server
+  // so the JWT cookie is saved on the same site
+  async rewrites() {
+    return [
+      {
+        source: "/server/:path*",
+        destination: `${process.env.SERVER_URL}/:path*`,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
