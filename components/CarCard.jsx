@@ -38,7 +38,7 @@ export default function CarCard({ car }) {
 
         <div className="flex justify-between items-center mt-auto pt-3">
           <p className="text-xl font-bold">
-            ${car.daily_price}
+            ৳{car.daily_price}
             <span className="text-sm font-normal text-gray-500"> /day</span>
           </p>
           <Link href={`/cars/${car._id}`} className="btn btn-sm btn-secondary">

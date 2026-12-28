@@ -62,7 +62,7 @@ export default function MyAddedCarsPage() {
                   <span className="badge badge-outline">{car.car_type}</span>
                 </div>
                 <p className="text-sm text-gray-500">
-                  ${car.daily_price}/day · {car.pickup_location}
+                  ৳{car.daily_price}/day · {car.pickup_location}
                 </p>
                 <p className="text-sm">
                   Status:{" "}

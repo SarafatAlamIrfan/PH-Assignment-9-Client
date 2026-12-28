@@ -54,8 +54,8 @@ export default function AddCarPage() {
             <input type="text" name="car_name" placeholder="e.g. Toyota Corolla" className="input input-bordered w-full" required />
           </div>
           <div>
-            <label className="label mb-1">Daily Rent Price ($)</label>
-            <input type="number" name="daily_price" min="1" placeholder="e.g. 50" className="input input-bordered w-full" required />
+            <label className="label mb-1">Daily Rent Price (৳)</label>
+            <input type="number" name="daily_price" min="1" placeholder="e.g. 5000" className="input input-bordered w-full" required />
           </div>
           <div>
             <label className="label mb-1">Car Type</label>

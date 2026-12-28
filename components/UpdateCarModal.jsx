@@ -42,7 +42,7 @@ export default function UpdateCarModal({ car, onClose, onUpdated }) {
 
         <form onSubmit={handleUpdate} className="grid gap-4 md:grid-cols-2 mt-6">
           <div>
-            <label className="label mb-1">Daily Rent Price ($)</label>
+            <label className="label mb-1">Daily Rent Price (৳)</label>
             <input type="number" name="daily_price" min="1" defaultValue={car.daily_price} className="input input-bordered w-full" required />
           </div>
           <div>

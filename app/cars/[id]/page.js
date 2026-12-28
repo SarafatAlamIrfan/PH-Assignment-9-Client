@@ -50,7 +50,7 @@ export default async function CarDetails({ params }) {
           <h1 className="text-3xl md:text-4xl font-bold mt-4">{car.car_name}</h1>
 
           <p className="text-3xl font-bold text-primary mt-3">
-            ${car.daily_price}
+            ৳{car.daily_price}
             <span className="text-base font-normal text-gray-500"> /day</span>
           </p>
 

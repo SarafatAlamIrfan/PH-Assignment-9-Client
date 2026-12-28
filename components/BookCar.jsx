@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 import { useSession } from "@/lib/auth-client";
 import { secureFetch } from "@/lib/api";
 
-const DRIVER_COST = 25;
+const DRIVER_COST = 1500;
 
 export default function BookCar({ car }) {
   const router = useRouter();
@@ -72,7 +72,7 @@ export default function BookCar({ car }) {
                   onChange={(e) => setDriverNeeded(e.target.value)}
                 >
                   <option value="No">No</option>
-                  <option value="Yes">Yes (+${DRIVER_COST}/day)</option>
+                  <option value="Yes">Yes (+৳{DRIVER_COST}/day)</option>
                 </select>
               </div>
 
@@ -89,7 +89,7 @@ export default function BookCar({ car }) {
 
               <div className="flex justify-between bg-base-200 p-4 rounded-box">
                 <span>Total Price</span>
-                <span className="font-bold text-lg">${totalPrice}</span>
+                <span className="font-bold text-lg">৳{totalPrice}</span>
               </div>
 
               <div className="modal-action">

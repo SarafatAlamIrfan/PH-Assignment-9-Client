@@ -64,7 +64,7 @@ export default function MyBookingsPage() {
                   </td>
                   <td>{booking.pickup_location}</td>
                   <td>{booking.driver_needed}</td>
-                  <td className="font-semibold">${booking.total_price}</td>
+                  <td className="font-semibold">৳{booking.total_price}</td>
                   <td>{new Date(booking.booking_date).toLocaleDateString()}</td>
                   <td>
                     <span className="badge badge-success text-white border-none">
