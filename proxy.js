@@ -15,5 +15,5 @@ export function proxy(request) {
 }
 
 export const config = {
-  matcher: ["/add-car", "/my-bookings", "/my-added-cars"],
+  matcher: ["/add-car", "/my-bookings", "/my-added-cars", "/profile"],
 };

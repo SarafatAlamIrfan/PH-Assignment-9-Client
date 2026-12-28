@@ -111,6 +111,9 @@ export default function Navbar() {
                   <span className="text-xs font-normal">{user.email}</span>
                 </li>
                 <li>
+                  <Link href="/profile">My Profile</Link>
+                </li>
+                <li>
                   <Link href="/add-car">Add Car</Link>
                 </li>
                 <li>
