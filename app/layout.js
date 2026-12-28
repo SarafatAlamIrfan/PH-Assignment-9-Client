@@ -4,6 +4,7 @@ import "@fontsource/inter/600.css";
 import "@fontsource/outfit/600.css";
 import "@fontsource/outfit/700.css";
 import "./globals.css";
+import { Toaster } from "react-hot-toast";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -19,6 +20,7 @@ export default function RootLayout({ children }) {
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <Toaster position="top-center" />
       </body>
     </html>
   );
