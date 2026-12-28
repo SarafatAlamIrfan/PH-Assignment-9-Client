@@ -1,11 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 import { IoCarSportSharp } from "react-icons/io5";
+import { signOut, useSession } from "@/lib/auth-client";
+import { removeToken } from "@/lib/api";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { data: session, isPending } = useSession();
+  const user = session?.user;
+
+  const handleLogout = async () => {
+    await removeToken();
+    await signOut();
+    toast.success("Logged out successfully");
+    router.push("/");
+    router.refresh();
+  };
 
   const links = [
     { name: "Home", href: "/" },
@@ -70,12 +84,58 @@ export default function Navbar() {
         </div>
 
         <div className="navbar-end gap-2">
-          <Link href="/login" className="btn btn-sm btn-ghost text-white hover:text-secondary">
-            Login
-          </Link>
-          <Link href="/register" className="btn btn-sm btn-primary">
-            Register
-          </Link>
+          {isPending ? (
+            <span className="loading loading-spinner loading-sm"></span>
+          ) : user ? (
+            <div className="dropdown dropdown-end">
+              <div
+                tabIndex={0}
+                role="button"
+                className="btn btn-ghost btn-circle avatar"
+                title={user.name}
+              >
+                <div className="w-10 rounded-full ring-2 ring-primary">
+                  <img
+                    src={user.image || "https://i.ibb.co/4pDNDk1/avatar.png"}
+                    alt={user.name}
+                    referrerPolicy="no-referrer"
+                  />
+                </div>
+              </div>
+              <ul
+                tabIndex={0}
+                className="menu dropdown-content bg-base-100 text-base-content rounded-box z-50 mt-3 w-56 p-2 shadow"
+              >
+                <li className="menu-title">
+                  <span className="text-base-content">{user.name}</span>
+                  <span className="text-xs font-normal">{user.email}</span>
+                </li>
+                <li>
+                  <Link href="/add-car">Add Car</Link>
+                </li>
+                <li>
+                  <Link href="/my-bookings">My Bookings</Link>
+                </li>
+                <li>
+                  <Link href="/my-added-cars">My Added Cars</Link>
+                </li>
+                <li>
+                  <button onClick={handleLogout} className="text-error">
+                    Logout
+                  </button>
+                </li>
+              </ul>
+            </div>
+          ) : (
+            <>
+              <Link href="/login" className="btn btn-sm btn-ghost text-white hover:text-secondary">
+                Login
+              </Link>
+              <Link href="/register" className="btn btn-sm btn-primary">
+                Register
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </div>

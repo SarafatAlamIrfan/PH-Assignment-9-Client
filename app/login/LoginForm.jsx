@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import toast from "react-hot-toast";
 import { signIn } from "@/lib/auth-client";
+import { getToken } from "@/lib/api";
 import GoogleLogin from "@/components/GoogleLogin";
 
 export default function LoginForm() {
@@ -30,6 +31,8 @@ export default function LoginForm() {
       return;
     }
 
+    // create JWT token cookie for private APIs
+    await getToken();
     toast.success("Login successful");
     router.push(redirect);
     router.refresh();
