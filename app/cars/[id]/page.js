@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { MdEventSeat, MdLocationOn, MdPerson } from "react-icons/md";
 import { FaCarSide } from "react-icons/fa";
+import BookCar from "@/components/BookCar";
 
 // get one car from the server
 async function getCar(id) {
@@ -70,6 +71,9 @@ export default async function CarDetails({ params }) {
             </p>
           </div>
 
+          <div className="mt-auto pt-8">
+            <BookCar car={car} />
+          </div>
         </div>
       </div>
     </div>
