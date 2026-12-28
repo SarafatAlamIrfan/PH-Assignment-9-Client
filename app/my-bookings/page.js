@@ -10,6 +10,7 @@ import { secureFetch } from "@/lib/api";
 export default function MyBookingsPage() {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [cancelBooking, setCancelBooking] = useState(null);
 
   useEffect(() => {
     secureFetch("/my-bookings")
@@ -17,6 +18,17 @@ export default function MyBookingsPage() {
       .catch((error) => toast.error(error.message))
       .finally(() => setLoading(false));
   }, []);
+
+  const handleCancel = async () => {
+    try {
+      await secureFetch(`/bookings/${cancelBooking._id}`, { method: "DELETE" });
+      toast.success("Booking cancelled");
+      setBookings(bookings.filter((item) => item._id !== cancelBooking._id));
+    } catch (error) {
+      toast.error(error.message);
+    }
+    setCancelBooking(null);
+  };
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-14">
@@ -43,6 +55,7 @@ export default function MyBookingsPage() {
                 <th>Total Price</th>
                 <th>Booking Date</th>
                 <th>Status</th>
+                <th>Action</th>
               </tr>
             </thead>
             <tbody>
@@ -71,10 +84,40 @@ export default function MyBookingsPage() {
                       {booking.status}
                     </span>
                   </td>
+                  <td>
+                    <button
+                      onClick={() => setCancelBooking(booking)}
+                      className="btn btn-xs btn-error text-white"
+                    >
+                      Cancel
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
           </table>
+        </div>
+      )}
+
+      {/* cancel confirmation modal */}
+      {cancelBooking && (
+        <div className="modal modal-open">
+          <div className="modal-box text-center">
+            <h3 className="text-2xl font-bold">Cancel this booking?</h3>
+            <p className="mt-3 text-gray-500">
+              Are you sure you want to cancel your booking for{" "}
+              <b>{cancelBooking.car_name}</b>?
+            </p>
+            <div className="modal-action justify-center">
+              <button onClick={() => setCancelBooking(null)} className="btn btn-ghost">
+                No, Keep It
+              </button>
+              <button onClick={handleCancel} className="btn btn-error text-white">
+                Yes, Cancel
+              </button>
+            </div>
+          </div>
+          <div className="modal-backdrop" onClick={() => setCancelBooking(null)}></div>
         </div>
       )}
     </div>
